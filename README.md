@@ -21,6 +21,12 @@ The complete source is in [`src`](src). How to build it and what it does is in [
 
 Please open an [issue](../../issues) or leave a comment on the mod page. For bugs, tell me your VISE version and what you did right before it happened.
 
+## Credits
+
+- Built with the VISE SDK by letilav0
+- Idea by takilung
+- Thanks to YorkCrescentia for the report about native ports
+
 ## Permissions
 
 Copyright (c) 2026 OfficerDoofy. All rights reserved. You can read the source and build it for yourself. Do not reupload the mod or the source, and do not use it in other mods, without my permission. See [LICENSE.txt](LICENSE.txt).

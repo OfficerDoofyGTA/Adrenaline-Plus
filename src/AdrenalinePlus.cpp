@@ -12,10 +12,10 @@
 #include <cstring>
 
 namespace {
-constexpr char NAME[] = "adrenaline-plus", VERSION[] = "0.1.0";
+constexpr char NAME[] = "adrenaline-plus", VERSION[] = "0.1.1";
 constexpr uint32_t ITEM = 0x11B52F05u;         // the adrenaline shot
 constexpr uint32_t CARRIED_SLOT = 0xDFB35A06u; // where the shots you carry are
-constexpr uint32_t IMAGE_SIZE = 184995840u;    // 1.0.2.1
+constexpr uint32_t BUILD = 0x6AF783D4u;       // the build stamp of 1.0.2.1, the same in every port
 constexpr uint64_t RVA_ITEMS = 0x0ABB75A0u, RVA_LOOKUP = 0x03339ED0u;
 constexpr uint8_t LOOKUP[] = {0x48, 0x83, 0xEC, 0x28, 0x48, 0x85, 0xD2, 0x75, 0x19, 0x48, 0x8B, 0x05, 0xC0, 0xD6, 0x87, 0x07};
 constexpr uint64_t N_INV_ID = 0x5C09919CEC2DCB5Dull, N_QTY = 0x0368842118780FA2ull, N_HEALTH = 0x158C3F087DC97878ull,
@@ -55,7 +55,7 @@ void settings() {
     int v = int(GetPrivateProfileIntA("Adrenaline", "MaxShots", g_limit, path));
     g_limit = v < 3 ? 3 : v > 99 ? 99 : v;
 }
-// the game's image: by its size and by the first bytes of the function that reads the item table
+// the game's image: by its build stamp (not by its size, native ports have another one) and by the first bytes of the function that reads the item table
 void find_game() {
     g_looked = true;
     MEMORY_BASIC_INFORMATION m{};
@@ -66,7 +66,7 @@ void find_game() {
             last = b;
             uint32_t pe = get<uint16_t>(b) == 0x5A4D ? get<uint32_t>(b + 0x3C) : 0;
             uint8_t got[sizeof LOOKUP];
-            if (pe && pe < 0x1000 && get<uint32_t>(b + pe) == 0x4550 && get<uint32_t>(b + pe + 0x50) == IMAGE_SIZE &&
+            if (pe && pe < 0x1000 && get<uint32_t>(b + pe) == 0x4550 && get<uint32_t>(b + pe + 8) == BUILD &&
                 rd(b + RVA_LOOKUP, got, sizeof got) && !memcmp(got, LOOKUP, sizeof got)) { g_base = b; break; }
         }
         if (next <= a) break;

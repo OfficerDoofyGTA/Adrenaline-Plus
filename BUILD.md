@@ -10,16 +10,16 @@ zig c++ -target x86_64-windows-gnu -std=c++20 -O2 -s -shared -I<VISE>/sdk/includ
 
 Then rename `AdrenalinePlus.dll` to `AdrenalinePlus.asi`.
 
-SHA-256 of the released `AdrenalinePlus.asi` (0.1.0):
+SHA-256 of the released `AdrenalinePlus.asi` (0.1.1):
 
 ```
-780357165ed78779eca20c201685ab72f85636a1fcbf3eb35b42e58e99b7aa76
+bee958ce50134b0d1c529f6bf07fe99316496fee62284a401c8f7a4600b7bfc3
 ```
 
 ## What it does
 
 - Reads `AdrenalinePlus.ini` next to the plugin (`MaxShots`).
-- Checks that the game is version 1.0.2.1. Otherwise the carry limit is left alone.
+- Checks that the game is version 1.0.2.1, by its build stamp and by the code that reads the item table. Otherwise the carry limit is left alone.
 - Changes one number in the game's memory: how many shots of adrenaline you can carry. The original value is put back when the plugin is unloaded.
 - Writes a few lines to the VISE log.
 

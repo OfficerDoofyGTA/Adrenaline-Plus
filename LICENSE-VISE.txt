@@ -1,4 +1,4 @@
-Adrenaline Plus is built with the VISE SDK (https://github.com/letilav0/VISE):
+Zombix Plus is built with the VISE SDK (https://github.com/letilav0/VISE):
 
 MIT License
 
